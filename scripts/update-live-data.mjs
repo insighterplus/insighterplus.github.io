@@ -69,6 +69,7 @@ const execFileAsync = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIVE_PATH = path.join(ROOT, 'data', 'live.json');
 const HISTORY_PATH = path.join(ROOT, 'data', 'usd-history.json');
+const PAGE_ANALYSIS_PATH = path.join(ROOT, 'data', 'page-analysis.json');
 const SEED_PATH = path.join(ROOT, 'scripts', 'seed.json');
 const TIMEOUT_MS = 15000;
 const UA = 'Mozilla/5.0 (compatible; InsighterPlusBot/1.0; +https://insighterplus.github.io/)';
@@ -234,6 +235,39 @@ function parseSpTodayCities(html) {
   return null;
 }
 
+// New sp-today homepage gold table (Dec 2026): the karat labels and USD/gram
+// values disappeared from the stripped text; the table now reads
+// "العيار شراء مبيع 19,000.00 1,900,000 قديمة 19,300.00 ..." with buy/sell
+// pairs in 24K, 21K, 18K, 14K order. Parse that shape as a fallback so a
+// homepage redesign cannot freeze Syria gold at the last old-format value.
+function parseSpTodayGoldTable(home, parallelUSD) {
+  const start = home.indexOf('العيار');
+  const segment = start >= 0 ? home.slice(start, start + 3000) : home;
+  const pairs = [];
+  const re = /([\d,]+\.?\d*)\s+[\d,]+(?:\.\d+)?\s*قديمة\s+([\d,]+\.?\d*)\s+[\d,]+(?:\.\d+)?\s*قديمة/g;
+  let m;
+  while ((m = re.exec(segment)) !== null && pairs.length < 4) {
+    const buy = num(m[1]);
+    const sell = num(m[2]);
+    if (buy && sell && buy < sell) pairs.push({ buy, sell });
+  }
+  if (pairs.length < 2) return null;
+  const keys = ['gold24k', 'gold21k', 'gold18k', 'gold14k'];
+  const gold = {};
+  let prevMid = Infinity;
+  for (let i = 0; i < pairs.length; i++) {
+    const mid = (pairs[i].buy + pairs[i].sell) / 2;
+    if (mid >= prevMid || mid < 5000) return null;
+    prevMid = mid;
+    gold[keys[i]] = {
+      buy: pairs[i].buy,
+      sell: pairs[i].sell,
+      usd_per_gram: parallelUSD && parallelUSD.sell ? round(mid / parallelUSD.sell, 2) : null,
+    };
+  }
+  return gold.gold21k ? gold : null;
+}
+
 async function fetchSpToday() {
   const homeHtml = await fetchText('https://sp-today.com/');
   const home = stripTags(homeHtml);
@@ -259,7 +293,15 @@ async function fetchSpToday() {
     const m = home.match(new RegExp(`${karat}\\s+\\$([\\d,]+\\.?\\d*)\\s+([\\d,]+\\.?\\d*)\\s+([\\d,]+\\.?\\d*)`));
     if (m) gold[key] = { usd_per_gram: num(m[1]), buy: num(m[2]), sell: num(m[3]) };
   }
-  if (!gold.gold21k) throw new Error('gold 21k not found on sp-today home');
+  if (!gold.gold21k) {
+    const fallbackGold = parseSpTodayGoldTable(home, parallelUSD);
+    if (fallbackGold) Object.assign(gold, fallbackGold);
+  }
+  // Gold is important, but a gold-table parse failure must not discard the
+  // fresh sp-today USD/currency table. Return the partial result and let the
+  // caller flag only the gold group stale if 21k is still missing.
+  const goldError = gold.gold21k ? null : 'gold 21k not found on sp-today home';
+  if (goldError) log(`WARN: sp-today gold parse failed (${goldError}) — keeping last good gold`);
 
   const ounce = home.match(/أونصة الذهب\s+\$([\d,]+\.?\d*)/);
   const silverOunce = home.match(/أونصة الفضة\s+\$\s*([\d,]+\.?\d*)/);
@@ -273,7 +315,7 @@ async function fetchSpToday() {
   try { cities = parseSpTodayCities(homeHtml); }
   catch (e) { log(`WARN: sp-today cities parse failed (${e.message}) — keeping last good cities`); }
 
-  return { parallelUSD, gold, goldOunceUSD: ounce ? num(ounce[1]) : null, silverOunceUSD: silverOunce ? num(silverOunce[1]) : null, parallel, cities };
+  return { parallelUSD, gold, goldError, goldOunceUSD: ounce ? num(ounce[1]) : null, silverOunceUSD: silverOunce ? num(silverOunce[1]) : null, parallel, cities };
 }
 
 // --- Syria: Lirascope (NEW domain) — co-primary + cross-check ------------------
@@ -1007,6 +1049,35 @@ function loadPrevious() {
   return null;
 }
 
+function formatAnalysisDate(isoDate) {
+  const m = String(isoDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const month = months[Number(m[2]) - 1];
+  return month ? `${Number(m[3])} ${month} ${m[1]}` : null;
+}
+
+// Today's Read on the site reads syria.analysis / global_analysis from
+// live.json, while the daily editorial job publishes data/page-analysis.json.
+// Sync the two here so the live-data run can never leave an old analysis
+// date/text on the site after a fresh daily analysis exists.
+function applyPageAnalysis(live) {
+  try {
+    if (!fs.existsSync(PAGE_ANALYSIS_PATH)) return;
+    const pageAnalysis = JSON.parse(fs.readFileSync(PAGE_ANALYSIS_PATH, 'utf-8'));
+    const date = formatAnalysisDate(pageAnalysis && pageAnalysis.date);
+    const syriaText = pageAnalysis && pageAnalysis.pages && pageAnalysis.pages.syria && pageAnalysis.pages.syria.en;
+    const worldText = pageAnalysis && pageAnalysis.pages && pageAnalysis.pages.world && pageAnalysis.pages.world.en;
+    if (!date || !syriaText || !worldText) return;
+    live.syria.analysis = String(syriaText);
+    live.syria.analysis_date = date;
+    live.global_analysis = String(worldText);
+    live.global_analysis_date = date;
+  } catch (e) {
+    log(`WARN: page-analysis sync failed (${e.message}) — keeping previous analysis text`);
+  }
+}
+
 function validate(live) {
   const problems = [];
   if (!live || typeof live !== 'object') problems.push('not an object');
@@ -1145,7 +1216,11 @@ async function main() {
   let sp = null;
   let ls = null;
   let sn = null;
-  try { sp = await fetchSpToday(); markSource('sp_today', 'ok'); }
+  try {
+    sp = await fetchSpToday();
+    if (sp && sp.goldError) markSource('sp_today', 'stale', new Error(sp.goldError));
+    else markSource('sp_today', 'ok');
+  }
   catch (e) { markSource('sp_today', 'stale', e); log(`WARN: sp-today failed (${e.message})`); }
   try { ls = await fetchLirascope(); markSource('lirascope', 'ok'); }
   catch (e) { markSource('lirascope', 'stale', e); log(`WARN: Lirascope failed (${e.message})`); }
@@ -1175,19 +1250,24 @@ async function main() {
     // Gold (buy/sell) comes ONLY from sp-today — Lirascope/SYPNow publish a
     // single mid price, which cross-checks the sp-today mid but cannot
     // substitute for the buy/sell spread.
-    const spMid = sp ? (sp.gold.gold21k.buy + sp.gold.gold21k.sell) / 2 : null;
-    let goldDiverged = false;
+    const spGold21 = sp && sp.gold ? sp.gold.gold21k : null;
+    const spMid = spGold21 ? (spGold21.buy + spGold21.sell) / 2 : null;
+    const goldCrossDiffs = [];
     const goldDivergenceDetails = [];
     for (const [name, mid] of [['lirascope', ls ? ls.gold21kMid : null], ['sypnow', sn ? sn.gold21kMid : null]]) {
       if (spMid !== null && mid !== null) {
         const d = relDiff(spMid, mid);
+        if (d !== null) goldCrossDiffs.push(d);
         if (d !== null && d > DIVERGE_PCT) {
-          goldDiverged = true;
           goldDivergenceDetails.push(`${name} 21k mid ${mid} vs sp-today mid ${round(spMid, 2)}`);
         }
       }
     }
-    if (sp) {
+    // Flag gold stale only when no cross-check corroborates sp-today. One
+    // lagging mid-only source should not freeze a fresh buy/sell table that
+    // another independent source confirms.
+    const goldDiverged = spMid !== null && goldCrossDiffs.length > 0 && goldCrossDiffs.every((d) => d > DIVERGE_PCT);
+    if (spGold21) {
       // Change vs yesterday: compare against the last history entry dated
       // BEFORE today (not the last run, which may already be today's value).
       const historyBefore = (Array.isArray(live.syria.history) ? live.syria.history : []).filter((h) => h.date < today);
@@ -1259,7 +1339,7 @@ async function main() {
     // gold refreshed (a mid price is not a sell price).
     const history = Array.isArray(live.syria.history) ? live.syria.history : [];
     const lastEntry = history[history.length - 1];
-    const freshGoldSell = sp ? sp.gold.gold21k.sell : null;
+    const freshGoldSell = spGold21 ? spGold21.sell : null;
     if (!lastEntry || lastEntry.date !== today) {
       history.push({ date: today, usd_parallel_sell: primary.usd.sell, gold21k_sell: freshGoldSell !== null ? freshGoldSell : (lastEntry ? lastEntry.gold21k_sell : null) });
       live.syria.history = history.slice(-30);
@@ -1297,7 +1377,7 @@ async function main() {
     if (goldDiverged) {
       groupNotes.syria_gold = `Cross-check divergence: ${goldDivergenceDetails.join('; ')}`;
       divergenceNotes.push(`Gold 21k: ${goldDivergenceDetails.join('; ')}`);
-    } else if (sp) {
+    } else if (spGold21) {
       groupOk.syria_gold = true;
     }
     // Attribution: when the primary is down, the group is honestly attributed
@@ -1756,11 +1836,12 @@ async function main() {
     'Stocks: Yahoo Finance. Gulf: TradingView (DFM/ADX) + Yahoo (TASI/Brent) + Trading Economics (QSE — single source, unverified).',
     'Metals spot: goldprice.dev (primary), xaus.com (backup), Yahoo futures (tertiary).',
     'Fear & Greed: alternative.me. News: BBC Business RSS (headlines + links only). Events: Forex Factory.',
-    'All lira figures are new Syrian pounds. Analysis texts are editorial and update separately.',
+    'All lira figures are new Syrian pounds. Analysis texts sync from data/page-analysis.json when available.',
   ];
   if (divergenceNotes.length > 0) noteParts.push(`Cross-check divergences this run: ${divergenceNotes.join(' | ')}`);
   live.notes = noteParts.join(' ');
   live.sources = SOURCES;
+  applyPageAnalysis(live);
 
   // Keep the USD table row in lock-step with syria.usd (the hero figures),
   // so the tables and the hero can never disagree on the dollar.
