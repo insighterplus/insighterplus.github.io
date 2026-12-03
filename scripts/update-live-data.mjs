@@ -5,8 +5,10 @@
 // SOURCES (all optional — any failure keeps the last good value, never crashes):
 //   Syria parallel USD + gold: sp-today.com (Lira Today, PRIMARY) — cross-checked
 //     against Lirascope (lirascope.syria-cloud.sy, NEW domain) + SYPNow (sypnow.com).
-//     If the primary disagrees with a cross-check by >0.5%, the primary value is kept
-//     but the group is flagged stale and the divergence is recorded in notes.
+//     If the primary disagrees with a cross-check by >0.5% (USD) or >1% (gold
+//     mid — the cross-check mids are derived/rounded, see GOLD_DIVERGE_PCT),
+//     the primary value is kept but the group is flagged stale and the
+//     divergence is recorded in notes.
 //     NEVER liratoday.net (stale/wrong figures: 139.50/140.20 on 15 Nov 2026).
 //   Official USD: Central Bank of Syria bulletin (cb.gov.sy/fx/4) + homepage ticker.
 //     Weekend rule: the Syrian weekend is Fri-Sat — no new bulletin is expected,
@@ -1213,6 +1215,14 @@ async function main() {
   // is flagged stale and the divergence is recorded in notes — a disputed
   // figure is never written silently. NEVER liratoday.net (stale/wrong).
   const DIVERGE_PCT = 0.005;
+  // Gold mids get a wider 1% band: both cross-check mids are derived, not
+  // local buy/sell quotes — Lirascope rounds its $/gram to the nearest $0.50
+  // (quantisation alone is ~0.5% at ~$105/g) and SYPNow publishes an
+  // indicative metal value from the global ounce. A 0.5% band false-flags
+  // fresh sp-today gold as stale (observed 2–3 Dec 2026: Lirascope mid
+  // 16,406 vs sp-today mid 16,300 = 0.65%). 1% matches the metals-spot
+  // cross-check tolerance used below.
+  const GOLD_DIVERGE_PCT = 0.01;
   let sp = null;
   let ls = null;
   let sn = null;
@@ -1258,7 +1268,7 @@ async function main() {
       if (spMid !== null && mid !== null) {
         const d = relDiff(spMid, mid);
         if (d !== null) goldCrossDiffs.push(d);
-        if (d !== null && d > DIVERGE_PCT) {
+        if (d !== null && d > GOLD_DIVERGE_PCT) {
           goldDivergenceDetails.push(`${name} 21k mid ${mid} vs sp-today mid ${round(spMid, 2)}`);
         }
       }
@@ -1266,7 +1276,7 @@ async function main() {
     // Flag gold stale only when no cross-check corroborates sp-today. One
     // lagging mid-only source should not freeze a fresh buy/sell table that
     // another independent source confirms.
-    const goldDiverged = spMid !== null && goldCrossDiffs.length > 0 && goldCrossDiffs.every((d) => d > DIVERGE_PCT);
+    const goldDiverged = spMid !== null && goldCrossDiffs.length > 0 && goldCrossDiffs.every((d) => d > GOLD_DIVERGE_PCT);
     if (spGold21) {
       // Change vs yesterday: compare against the last history entry dated
       // BEFORE today (not the last run, which may already be today's value).
