@@ -681,6 +681,39 @@ html[lang="en"] .today-read-label{letter-spacing:.06em;text-transform:uppercase}
       <label>Search · ابحث</label><input id="itSearch" type="search" placeholder="gold, dollar, central bank…">
       <ul class="it-list" id="itResults" style="margin-top:14px"></ul>
     </div>
+<style>
+.it-gauge{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#C41632,#74182B 30%,#8D9AAF 50%,#4B91C8 75%,#2ecc71);margin:26px 4px 10px}
+.it-needle{position:absolute;top:-9px;width:4px;height:32px;border-radius:4px;background:#E9EDF4;box-shadow:0 2px 8px rgba(0,0,0,.5);transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.it-scale{display:flex;justify-content:space-between;color:#8D9AAF;font-size:12px}
+.it-fuel{display:flex;flex-direction:column;gap:10px}
+.it-fuel div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(75,145,200,.18);padding-bottom:9px;line-height:1.5}
+.it-fuel b{color:#9fd0f5;white-space:nowrap}
+</style>
+<div class="it-card"><h3>Market Mood · مزاج السوق</h3>
+  <div class="it-gauge"><div class="it-needle" id="itNeedle" style="left:50%"></div></div>
+  <div class="it-scale"><span>Extreme Fear · خوف شديد</span><span>Extreme Greed · طمع شديد</span></div>
+  <div class="it-out" id="itMood">Loading…</div>
+</div>
+<div class="it-card"><h3>Fuel Prices · المحروقات</h3>
+  <div class="it-fuel" id="itFuel">Loading…</div>
+  <div class="it-date" id="itFuelDate" style="margin-top:10px"></div>
+</div>
+<script>
+(function(){
+  function fmt(n){return Number(n).toLocaleString("en-US");}
+  fetch("data/live.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    var fg=j.fear_greed||{},v=Math.max(0,Math.min(100,fg.value||0));
+    document.getElementById("itNeedle").style.left="calc("+v+"% - 2px)";
+    document.getElementById("itMood").innerHTML="<b>"+v+" / 100</b> · "+(fg.classification||"");
+  }).catch(function(){document.getElementById("itMood").textContent="Mood index unavailable right now.";});
+  fetch("data/fuel.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    document.getElementById("itFuel").innerHTML=(j.items||[]).map(function(i){
+      return "<div><span>"+i.name_en+" · "+i.name_ar+"</span><b>"+fmt(i.price)+" SYP "+i.unit_en+"</b></div>";
+    }).join("");
+    document.getElementById("itFuelDate").textContent="Bulletin "+(j.bulletin_date||"")+" · "+(j.source||"");
+  }).catch(function(){document.getElementById("itFuel").textContent="Fuel prices unavailable right now.";});
+})();
+</script>
   </div>
 </section>
 <script>
