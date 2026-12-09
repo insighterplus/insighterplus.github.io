@@ -76,6 +76,25 @@ html[lang="en"] .today-read-label{letter-spacing:.06em;text-transform:uppercase}
 .ia-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:560px){#iaBtn{bottom:18px}}
 </style>
+
+<style>
+.ia-avatar.ia-talk{animation:iaTalk .45s ease-in-out infinite}
+@keyframes iaTalk{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-4px) rotate(2deg) scale(1.06)}}
+#iaBtn:active{transform:scale(.96)}
+@media(max-width:560px){
+  #iaBtn{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:52px;padding:5px 15px 5px 6px;font-size:14px}
+  #iaBtn img{width:40px;height:40px}
+  #iaPanel{left:10px;right:10px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));height:min(560px,calc(100dvh - 110px));border-radius:22px}
+  .ia-head{padding:12px 14px}
+  .ia-avatar{width:42px;height:42px}
+  #iaMsgs{padding:16px 14px 12px;gap:10px}
+  .ia-msg{max-width:90%;font-size:14.5px;padding:11px 14px}
+  .ia-chips{padding:4px 14px 10px}
+  .ia-form{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+  #iaInput{font-size:16px;padding:11px 15px;min-width:0}
+  #iaSend{flex:none;width:44px;height:44px}
+}
+</style>
 </head>
   <body><div class="intro" id="intro" aria-hidden="true">
       <div class="intro-mark" dir="ltr"><span>Insighter</span><span class="intro-plus">+</span></div><div class="intro-rule"></div><p class="intro-tag" data-i18n="intro.tag">Markets in plain language</p></div>
@@ -733,7 +752,8 @@ function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store"
   }
   function reply(text,links){
     var t=add("","bot");t.innerHTML='<span class="ia-typing"><span></span><span></span><span></span></span>';
-    setTimeout(function(){t.remove();add(text,"bot",links);},650);
+    var av=panel.querySelector(".ia-avatar");if(av)av.classList.add("ia-talk");
+    setTimeout(function(){if(av)av.classList.remove("ia-talk");t.remove();add(text,"bot",links);},750);
   }
   function ar(q){return /[\u0600-\u06FF]/.test(q);}
   function answer(qRaw){
