@@ -595,7 +595,229 @@ html[lang="en"] .today-read-label{letter-spacing:.06em;text-transform:uppercase}
           <p class="nl-err" id="nl-err" role="alert" data-i18n="nl.err">Please enter a valid email address.</p><p class="sub-note" id="nl-note" data-i18n="nl.note">One email a week. No spam, and your address is never sold or shared — unsubscribe at any time.</p><div class="nl-ok" id="nl-ok" role="status">
             <span class="ok-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.8 17.8 19.5 6.5"/></svg></span><h4 data-i18n="nl.ok.t">You're on the list.</h4><p data-i18n="nl.ok.b">Welcome aboard — the next Insighter+ brief will land in your inbox. Until then, Today's Pulse is a good place to start.</p></div>
         </article><p class="contact-close rv" data-i18n="contact.close">Whichever way you choose — thank you for reading closely. That, in the end, is what this platform is for.</p></section>
-      </div></main>
+      </div><style>
+#iaBtn{border:none;background:linear-gradient(135deg,#172B46,#050D1B);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 22px rgba(196,22,50,.35)}
+#iaBtn::before{content:"";position:absolute;inset:-2px;border-radius:999px;padding:2px;background:conic-gradient(from var(--ia-a,0deg),#C41632,#4B91C8,#E9EDF4,#74182B,#C41632);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:iaRing 4s linear infinite;pointer-events:none}
+@property --ia-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes iaRing{to{--ia-a:360deg}}
+#itTools{max-width:1180px;margin:0 auto;padding:56px 20px 30px;color:#E9EDF4}
+#itTools h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+#itTools .it-sub{color:#8D9AAF;margin:0 0 26px}
+.it-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.it-card{background:linear-gradient(165deg,rgba(23,43,70,.75),rgba(5,13,27,.92));border:1px solid rgba(75,145,200,.32);border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.it-card h3{margin:0 0 14px;font-size:18px}
+.it-card label{display:block;color:#8D9AAF;font-size:13px;margin:10px 0 5px}
+.it-card input,.it-card select{width:100%;box-sizing:border-box;background:rgba(5,13,27,.75);border:1px solid rgba(75,145,200,.4);border-radius:12px;padding:11px 13px;color:#E9EDF4;font-size:16px;outline:none}
+.it-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.it-btn{margin-top:14px;background:linear-gradient(135deg,#C41632,#74182B);color:#fff;border:none;border-radius:999px;padding:11px 18px;cursor:pointer;font-weight:700;font-size:14.5px}
+.it-btn.ghost{background:rgba(23,43,70,.7);border:1px solid rgba(75,145,200,.5)}
+.it-out{margin-top:14px;font-size:17px;line-height:1.65;color:#E9EDF4}
+.it-out b{color:#9fd0f5}
+.it-swap{width:42px;height:42px;border-radius:50%;border:1px solid rgba(75,145,200,.5);background:rgba(23,43,70,.8);color:#E9EDF4;cursor:pointer;font-size:17px}
+#itChart{width:100%;height:180px;display:block}
+.it-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.it-list li{border-bottom:1px solid rgba(75,145,200,.18);padding-bottom:9px;line-height:1.55}
+.it-list a{color:#9fd0f5;text-decoration:none}
+.it-date{color:#8D9AAF;font-size:12.5px}
+@media(max-width:560px){#itTools{padding:40px 14px 24px}.it-grid{grid-template-columns:1fr}.it-card{padding:17px}}
+</style>
+<section id="itTools">
+  <h2>Insighter+ Tools</h2>
+  <p class="it-sub">Live calculators and utilities, powered by Insighter+ data. أدوات مباشرة ببيانات إنسايتر+.</p>
+  <div class="it-grid">
+    <div class="it-card"><h3>Currency Converter · محول العملات</h3>
+      <label>Amount · المبلغ</label><input id="itAmt" type="number" value="100" min="0">
+      <div class="it-row">
+        <div><label>From · من</label><select id="itFrom"></select></div>
+        <button class="it-swap" id="itSwap" type="button" aria-label="Swap">⇄</button>
+        <div><label>To · إلى</label><select id="itTo"></select></div>
+      </div>
+      <label>Rate · السعر</label><select id="itRate"><option value="parallel">Parallel · الموازي</option><option value="central">Central Bank · المركزي</option></select>
+      <div class="it-out" id="itConvOut">Loading live rates…</div>
+    </div>
+    <div class="it-card"><h3>Gold Calculator · حاسبة الذهب</h3>
+      <label>Weight (grams) · الوزن بالغرام</label><input id="itGrams" type="number" value="10" min="0" step="0.1">
+      <label>Karat · العيار</label><select id="itKarat"><option>24</option><option>22</option><option selected>21</option><option>18</option><option>14</option></select>
+      <label>Making fee per gram (SYP, optional) · المصنعية للغرام</label><input id="itFee" type="number" value="0" min="0">
+      <div class="it-out" id="itGoldOut">Loading gold price…</div>
+    </div>
+    <div class="it-card"><h3>Price Alert · تنبيه سعر</h3>
+      <label>Asset · الأصل</label><select id="itAlertAsset"><option value="usd">USD parallel sell · الدولار الموازي</option><option value="gold">Gold 21k sell · ذهب 21</option></select>
+      <label>Condition · الشرط</label><select id="itAlertDir"><option value="above">Reaches or above · يصل أو يتجاوز</option><option value="below">Reaches or below · يصل أو ينخفض دون</option></select>
+      <label>Target price · السعر المستهدف</label><input id="itAlertTarget" type="number" min="0">
+      <button class="it-btn" id="itAlertSet" type="button">Set alert · فعّل التنبيه</button>
+      <div class="it-out" id="itAlertOut"></div>
+    </div>
+    <div class="it-card"><h3>USD History · حركة الدولار</h3>
+      <canvas id="itChart" width="640" height="360"></canvas>
+      <div class="it-out" id="itChartOut">Loading history…</div>
+    </div>
+    <div class="it-card"><h3>Parallel vs Central · الموازي والمركزي</h3>
+      <div class="it-out" id="itCompare">Loading…</div>
+    </div>
+    <div class="it-card"><h3>Morning Card · بطاقة الصباح</h3>
+      <p style="color:#8D9AAF;line-height:1.6;margin:0">A shareable image with today's key prices, ready for WhatsApp.</p>
+      <button class="it-btn" id="itCardBtn" type="button">Create image · أنشئ الصورة</button>
+      <button class="it-btn ghost" id="itShareBtn" type="button">Share text · شارك النص</button>
+      <div class="it-out" id="itCardOut"></div>
+    </div>
+    <div class="it-card"><h3>Term of the Day · مصطلح اليوم</h3>
+      <div class="it-out" id="itTerm"></div>
+    </div>
+    <div class="it-card"><h3>Economic Calendar · التقويم الاقتصادي</h3>
+      <ul class="it-list" id="itEvents"><li>Loading…</li></ul>
+    </div>
+    <div class="it-card"><h3>Search Articles & Decisions · بحث</h3>
+      <label>Search · ابحث</label><input id="itSearch" type="search" placeholder="gold, dollar, central bank…">
+      <ul class="it-list" id="itResults" style="margin-top:14px"></ul>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function fmt(n,d){if(n==null||isNaN(n))return "—";return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d});}
+  var live=null,rates={};
+  function buildRates(){
+    rates={SYP:{parallel:1,central:1,name:"Syrian pound"}};
+    (live.syria.currencies||[]).forEach(function(c){
+      rates[c.code]={parallel:c.parallel_sell,central:c.central_sell,name:c.name||c.code};
+    });
+    var opts=Object.keys(rates).map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join("");
+    $("itFrom").innerHTML=opts;$("itTo").innerHTML=opts;
+    $("itFrom").value="USD";$("itTo").value="SYP";
+  }
+  function convert(){
+    if(!live)return;
+    var amt=parseFloat($("itAmt").value)||0,f=$("itFrom").value,t=$("itTo").value,kind=$("itRate").value;
+    var rf=rates[f]?rates[f][kind]:null,rt=rates[t]?rates[t][kind]:null;
+    if(!rf||!rt){$("itConvOut").textContent="Rate unavailable for this pair.";return;}
+    $("itConvOut").innerHTML="<b>"+fmt(amt)+" "+f+"</b> = <b>"+fmt(amt*rf/rt)+" "+t+"</b>";
+  }
+  function gold(){
+    if(!live)return;
+    var g=parseFloat($("itGrams").value)||0,k=parseFloat($("itKarat").value),fee=parseFloat($("itFee").value)||0;
+    var per21=live.syria.gold21k.sell,per=per21*k/21;
+    $("itGoldOut").innerHTML="Gram price: <b>"+fmt(per)+" SYP</b><br>Gold value: <b>"+fmt(g*per)+" SYP</b>"+
+      (fee?"<br>Making fees: <b>"+fmt(g*fee)+" SYP</b><br>Total: <b>"+fmt(g*(per+fee))+" SYP</b>":"");
+  }
+  function compare(){
+    if(!live)return;
+    var u=live.syria.usd,diff=(u.parallel_sell-u.central_sell)/u.central_sell*100;
+    $("itCompare").innerHTML="Parallel sell: <b>"+fmt(u.parallel_sell)+" SYP</b><br>Central sell: <b>"+fmt(u.central_sell)+" SYP</b><br>Gap: <b>"+fmt(diff,1)+"%</b>";
+  }
+  function checkAlert(){
+    var raw=localStorage.getItem("itAlert");if(!raw||!live)return;
+    var a=JSON.parse(raw),cur=a.asset==="gold"?live.syria.gold21k.sell:live.syria.usd.parallel_sell;
+    var hit=a.dir==="above"?cur>=a.target:cur<=a.target;
+    $("itAlertOut").innerHTML="Active alert: <b>"+(a.asset==="gold"?"Gold 21k":"USD")+" "+a.dir+" "+fmt(a.target)+"</b> · now "+fmt(cur);
+    if(hit){
+      localStorage.removeItem("itAlert");
+      $("itAlertOut").innerHTML="<b>Alert reached:</b> now "+fmt(cur);
+      if(window.Notification&&Notification.permission==="granted")new Notification("Insighter+ price alert",{body:"Target reached: "+fmt(cur)});
+    }
+  }
+  function chart(points){
+    var c=$("itChart"),x=c.getContext("2d"),W=c.width,H=c.height;
+    var vals=points.map(function(p){return p.sell;}),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),pad=(max-min)*0.15||1;
+    min-=pad;max+=pad;x.clearRect(0,0,W,H);
+    x.strokeStyle="rgba(75,145,200,.25)";x.lineWidth=1;
+    for(var i=1;i<4;i++){x.beginPath();x.moveTo(30,H*i/4);x.lineTo(W-20,H*i/4);x.stroke();}
+    x.beginPath();
+    points.forEach(function(p,i){
+      var px=30+(W-50)*i/(points.length-1),py=H-30-(H-60)*(p.sell-min)/(max-min);
+      i?x.lineTo(px,py):x.moveTo(px,py);
+    });
+    x.strokeStyle="#C41632";x.lineWidth=4;x.lineJoin="round";x.stroke();
+    var last=points[points.length-1],first=points[0],chg=(last.sell-first.sell)/first.sell*100;
+    $("itChartOut").innerHTML="Last "+points.length+" days: <b>"+fmt(first.sell)+" → "+fmt(last.sell)+" SYP</b> ("+(chg>=0?"+":"")+fmt(chg,1)+"%)";
+  }
+  var terms=[
+    ["Inflation · التضخم","The gradual loss of money's buying power over time. فقدان النقود قوتها الشرائية تدريجياً مع الوقت."],
+    ["Liquidity · السيولة","How quickly an asset can become cash without losing value. سرعة تحويل الأصل إلى نقد دون خسارة قيمته."],
+    ["Exchange rate · سعر الصرف","The price of one currency in terms of another. سعر عملة مقابل عملة أخرى."],
+    ["Interest rate · سعر الفائدة","The cost of borrowing money, or the reward for saving it. كلفة اقتراض المال أو عائد ادخاره."],
+    ["Diversification · التنويع","Spreading risk across different assets instead of one. توزيع المخاطر على أصول مختلفة بدل أصل واحد."],
+    ["Central bank · المصرف المركزي","The institution that issues currency and guards monetary stability. المؤسسة التي تصدر النقد وتحرس الاستقرار النقدي."],
+    ["Parallel market · السوق الموازية","Trading outside the official rate. التداول خارج السعر الرسمي."]
+  ];
+  var day=Math.floor(Date.now()/86400000)%terms.length;
+  $("itTerm").innerHTML="<b>"+terms[day][0]+"</b><br>"+terms[day][1];
+
+  fetch("data/live.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    live=j;buildRates();convert();gold();compare();checkAlert();
+    setInterval(function(){fetch("data/live.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(n){live=n;buildRates();convert();gold();compare();checkAlert();});},300000);
+  }).catch(function(){$("itConvOut").textContent="Live data unavailable right now.";});
+  fetch("data/usd-history.json",{cache:"no-store"}).then(function(r){return r.json();})
+    .then(function(j){chart((j.points||[]).slice(-30));})
+    .catch(function(){$("itChartOut").textContent="History unavailable right now.";});
+  fetch("data/upcoming-events.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    var today=new Date().toISOString().slice(0,10);
+    var ev=(j.events||[]).filter(function(e){return e.date>=today;}).slice(0,6);
+    $("itEvents").innerHTML=ev.length?ev.map(function(e){
+      return "<li><div class='it-date'>"+(e.date_label_en||e.date)+"</div>"+(e.title_en||"")+"<br>"+(e.title_ar||"")+"</li>";
+    }).join(""):"<li>No upcoming events listed.</li>";
+  }).catch(function(){$("itEvents").innerHTML="<li>Calendar unavailable right now.</li>";});
+
+  var corpus=[];
+  Promise.all([
+    fetch("data/articles.json",{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return{};}),
+    fetch("data/decisions.json",{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return{};})
+  ]).then(function(res){
+    (res[0].articles||[]).forEach(function(a){corpus.push({title:a.title||a.title_ar||"",sub:a.title_ar||"",date:a.date||"",href:"#/article/"+a.slug});});
+    (res[1].decisions||[]).forEach(function(d){corpus.push({title:d.title_en||d.title_ar||"",sub:d.title_ar||"",date:d.date||"",href:"#"});});
+  });
+  $("itSearch").addEventListener("input",function(){
+    var q=this.value.trim().toLowerCase();
+    if(q.length<2){$("itResults").innerHTML="";return;}
+    var hits=corpus.filter(function(c){return (c.title+" "+c.sub).toLowerCase().indexOf(q)>-1;}).slice(0,8);
+    $("itResults").innerHTML=hits.length?hits.map(function(c){
+      return "<li><div class='it-date'>"+c.date+"</div><a href='"+c.href+"'>"+c.title+"</a></li>";
+    }).join(""):"<li>No matches.</li>";
+  });
+
+  ["itAmt","itFrom","itTo","itRate"].forEach(function(id){$(id).addEventListener("input",convert);$(id).addEventListener("change",convert);});
+  $("itSwap").addEventListener("click",function(){var f=$("itFrom").value;$("itFrom").value=$("itTo").value;$("itTo").value=f;convert();});
+  ["itGrams","itKarat","itFee"].forEach(function(id){$(id).addEventListener("input",gold);$(id).addEventListener("change",gold);});
+  $("itAlertSet").addEventListener("click",function(){
+    var target=parseFloat($("itAlertTarget").value);
+    if(!target){$("itAlertOut").textContent="Enter a target price first.";return;}
+    localStorage.setItem("itAlert",JSON.stringify({asset:$("itAlertAsset").value,dir:$("itAlertDir").value,target:target}));
+    if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
+    checkAlert();
+  });
+  function cardText(){
+    if(!live)return "Insighter+ live prices";
+    return "Insighter+ · "+new Date().toLocaleDateString("en-GB")+"\nUSD parallel sell: "+fmt(live.syria.usd.parallel_sell)+" SYP\nGold 21k sell: "+fmt(live.syria.gold21k.sell)+" SYP/g\nOunce: $"+fmt(live.syria.gold_ounce_usd)+"\ninsighterplus.github.io";
+  }
+  $("itShareBtn").addEventListener("click",function(){
+    var t=cardText();
+    if(navigator.share)navigator.share({title:"Insighter+",text:t}).catch(function(){});
+    else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
+  });
+  $("itCardBtn").addEventListener("click",function(){
+    if(!live){$("itCardOut").textContent="Live data still loading.";return;}
+    var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#0B1930");g.addColorStop(1,"#050D1B");
+    x.fillStyle=g;x.fillRect(0,0,1080,1080);
+    x.strokeStyle="#C41632";x.lineWidth=6;x.strokeRect(36,36,1008,1008);
+    x.fillStyle="#E9EDF4";x.textAlign="center";
+    x.font="800 84px Arial";x.fillText("Insighter+",540,190);
+    x.font="400 40px Arial";x.fillStyle="#8D9AAF";
+    x.fillText(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),540,260);
+    x.fillStyle="#E9EDF4";x.font="700 58px Arial";
+    x.fillText("USD  "+fmt(live.syria.usd.parallel_sell)+" SYP",540,450);
+    x.fillText("Gold 21k  "+fmt(live.syria.gold21k.sell)+" SYP/g",540,580);
+    x.fillText("Ounce  $"+fmt(live.syria.gold_ounce_usd),540,710);
+    x.font="400 38px Arial";x.fillStyle="#4B91C8";
+    x.fillText("insighterplus.github.io",540,920);
+    var a=document.createElement("a");a.download="insighter-morning-card.png";a.href=c.toDataURL("image/png");a.click();
+    $("itCardOut").textContent="Image created and downloading.";
+  });
+})();
+</script>
+</main>
 
     <footer class="rv"><div class="foot">
         <div class="foot-map-top"><span class="foot-map-label" style="--i:0" data-i18n="nav.map">Site Map</span><div class="foot-groups">
@@ -761,6 +983,7 @@ function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store"
     function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
     var s=live&&live.syria?live.syria:{},usd=s.usd||{},gold=s.gold21k||{};
     if(has("hello","hi ","hey","مرحبا","اهلا","أهلا","سلام"))
+    return reply(isAr?"أهلاً بك في إنسايتر+. أنا نيكسوس، أجيبك عن أسعار الدولار والذهب والعملات الرقمية وألخص لك السوق. عمّ تسأل اليوم؟":"Hello, and welcome to Insighter+. I am Nexus. Ask me about the dollar, gold, crypto, or for a quick market summary.");
       var conv=q.match(/(\d+(?:\.\d+)?)\s*(usd|dollar|dollars|eur|euro|euros|gbp|pound|دولار|يورو)/);
     if(conv&&(has("convert","to syp","in syp","how much","حوّل","حول","كم","يساوي"))){
       var amt=parseFloat(conv[1]),cur=conv[2],rate=null,label="USD";
@@ -787,7 +1010,6 @@ function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store"
         "I do not give personal buy or sell advice, but a safe rule is: never invest money you may need soon, diversify, and verify the source before deciding. I can show you the current numbers so you can judge for yourself.");
     if(has("convert","converter","حوّل","محول"))
       return reply(isAr?"اكتب المبلغ والعملة، مثل: حوّل 100 دولار، وسأحسبها لك بالليرة بسعر السوق الموازية.":"Type an amount and currency, for example: convert 100 dollars, and I will calculate it in Syrian pounds at the parallel rate.");
-    return reply(isAr?"أهلاً بك في إنسايتر+. أنا نيكسوس، أجيبك عن أسعار الدولار والذهب والعملات الرقمية وألخص لك السوق. عمّ تسأل اليوم؟":"Hello, and welcome to Insighter+. I am Nexus. Ask me about the dollar, gold, crypto, or for a quick market summary.");
     if(has("who are you","your name","من انت","مين انت"))
       return reply(isAr?"أنا نيكسوس، مساعد إنسايتر+ على هذا الموقع. أقرأ الأرقام المباشرة وأشرحها بلغة بسيطة.":"I am Nexus, the Insighter+ assistant on this site. I read the live numbers and explain them in plain language.");
     if(has("thank","شكرا","شكراً"))
