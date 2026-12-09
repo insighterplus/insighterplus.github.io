@@ -638,5 +638,167 @@ function drawSpark(pathEl,vals,width,height,pad,id){var sp=sparkPath(vals,width,
 function jh(){var d=headlineData;if(!d){try{var c=localStorage.getItem("insighter-headlines-cache");if(c)d=headlineData=JSON.parse(c)}catch(e){}}var f="ar"===i();var lists={"pulse-headlines":null,"me-headlines":"gulf","world-headlines":"world"};Object.keys(lists).forEach(function(key){var box=document.querySelector('[data-live-list="'+key+'"]');if(!box)return;var tag=lists[key];var items=d&&Array.isArray(d.headlines)?d.headlines.filter(function(it){return !tag||it.tag===tag}):[];var card=box.closest("article");if(!items.length){if(card)card.hidden=true;return}if(card)card.hidden=false;box.innerHTML="";items.forEach(function(it){if(!it)return;var div=document.createElement("div");div.className="dec-item";var top=document.createElement("div");top.className="dec-top";var chip=document.createElement("span");chip.className="tag";var tk="tag."+it.tag;chip.textContent="undefined"!=typeof b&&b[tk]?b[tk][i()]:it.tag;top.appendChild(chip);var src=document.createElement("span");src.className="dec-src";src.textContent=f?it.source_ar||it.source_en:it.source_en||it.source_ar;top.appendChild(src);div.appendChild(top);var t=document.createElement("p");t.className="dec-title";var txt=f?it.title_ar||it.title_en:it.title_en||it.title_ar;if(it.url){var a=document.createElement("a");a.href=it.url;a.target="_blank";a.rel="noopener";a.textContent=txt;t.appendChild(a)}else t.textContent=txt;div.appendChild(t);box.appendChild(div)})})}
 function jv(){var d=eventData;if(!d){try{var c=localStorage.getItem("insighter-events-cache");if(c)d=eventData=JSON.parse(c)}catch(e){}}var f="ar"===i();var today=new Date();today.setHours(0,0,0,0);var lists={"sy-events":"syria","me-events":"gulf","world-events":"world"};Object.keys(lists).forEach(function(key){var box=document.querySelector('[data-live-list="'+key+'"]');if(!box)return;var scope=lists[key];var items=d&&Array.isArray(d.events)?d.events.filter(function(ev){if(!ev||ev.scope!==scope)return false;var dt=new Date(ev.date+"T00:00:00");return !isNaN(dt.getTime())&&dt>=today}).sort(function(a,b2){return String(a.date)<String(b2.date)?-1:1}):[];var card=box.closest("article");if(!items.length){if(card)card.hidden=true;return}if(card)card.hidden=false;box.innerHTML="";items.forEach(function(ev){var div=document.createElement("div");div.className="dec-item";var top=document.createElement("div");top.className="dec-top";var chip=document.createElement("span");chip.className="tag";chip.textContent=f?ev.date_label_ar||ev.date_label_en:ev.date_label_en||ev.date_label_ar;top.appendChild(chip);var src=document.createElement("span");src.className="dec-src";src.textContent=f?ev.source_ar||ev.source_en:ev.source_en||ev.source_ar;top.appendChild(src);div.appendChild(top);var t=document.createElement("p");t.className="dec-title";var txt=f?ev.title_ar||ev.title_en:ev.title_en||ev.title_ar;if(ev.url){var a=document.createElement("a");a.href=ev.url;a.target="_blank";a.rel="noopener";a.textContent=txt;t.appendChild(a)}else t.textContent=txt;div.appendChild(t);box.appendChild(div)})})}
 function ju(){var d=usdHistoryData;if(!d){try{var c=localStorage.getItem("insighter-usd-history-cache");if(c)d=usdHistoryData=JSON.parse(c)}catch(e){}}var wrap=document.querySelector("[data-usd-chart]"),build=document.querySelector("[data-usd-building]");if(!wrap)return;var pts=d&&Array.isArray(d.points)?d.points.filter(function(p){return p&&null!==r(p.sell)}):[];if(pts.length>=2){wrap.hidden=false;if(build)build.hidden=true;var vals=pts.map(function(p){return r(p.sell)});var line=document.querySelector("[data-usd-line]");if(line){var sp=sparkPath(vals,560,150,16);if(sp){line.setAttribute("d",sp.d);line.setAttribute("stroke",sp.up?"#4B91C8":"#E5485F");drawInPath(line,"usd-chart")}}var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);var mnEl=document.querySelector("[data-usd-min]");if(mnEl)mnEl.textContent=o(mn);var mxEl=document.querySelector("[data-usd-max]");if(mxEl)mxEl.textContent=o(mx);var rg=document.querySelector("[data-usd-range]");if(rg)rg.textContent=B(pts[0].date)+" – "+B(pts[pts.length-1].date);var meta=document.querySelector("[data-usd-meta]");if(meta){if(F)meta.classList.add("in");else setTimeout(function(){meta.classList.add("in")},1000)}}else if(pts.length===1){wrap.hidden=true;if(build)build.hidden=false}else{wrap.hidden=true;if(build)build.hidden=true}}
-function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store",signal:_to()}).then(function(e){if(!e.ok)throw new Error("app-version unavailable");return e.json()}).then(function(e){try{var v=e.version?("v"+e.version):"",s="";if(e.size_bytes){var m=e.size_bytes/1048576;s=" · "+(m>=10?m.toFixed(0):m.toFixed(1))+" MB"}if(v){var n=document.querySelectorAll(".app-ver-num");for(var i=0;i<n.length;i++)n[i].textContent=v+s}}catch(e){}}).catch(function(){})}catch(e){}}function we(){if(!Se){Se=!0;try{fetch("data/live.json?_t="+Date.now(),{cache:"no-store",signal:_to()}).then(function(e){if(!e.ok)throw new Error("live.json unavailable");return e.json()}).then(function(e){try{ye(e)}catch(e){}}).catch(function(){}).then(function(){Se=!1})}catch(e){Se=!1}}}we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu(),Qa(),S(je),S(jd),S(jp),S(jh),S(jv),S(ju),q(),document.addEventListener("visibilitychange",function(){document.hidden||(we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu())}),setInterval(function(){document.hidden||(we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu())},3e4),window.__insighterRerender=function(){S(jp),S(jh),S(jv),S(jd),S(je),S(ju)}}();</script><img src="https://smalleasytools.com/hit/insighterplus-site.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;" aria-hidden="true"></body>
+function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store",signal:_to()}).then(function(e){if(!e.ok)throw new Error("app-version unavailable");return e.json()}).then(function(e){try{var v=e.version?("v"+e.version):"",s="";if(e.size_bytes){var m=e.size_bytes/1048576;s=" · "+(m>=10?m.toFixed(0):m.toFixed(1))+" MB"}if(v){var n=document.querySelectorAll(".app-ver-num");for(var i=0;i<n.length;i++)n[i].textContent=v+s}}catch(e){}}).catch(function(){})}catch(e){}}function we(){if(!Se){Se=!0;try{fetch("data/live.json?_t="+Date.now(),{cache:"no-store",signal:_to()}).then(function(e){if(!e.ok)throw new Error("live.json unavailable");return e.json()}).then(function(e){try{ye(e)}catch(e){}}).catch(function(){}).then(function(){Se=!1})}catch(e){Se=!1}}}we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu(),Qa(),S(je),S(jd),S(jp),S(jh),S(jv),S(ju),q(),document.addEventListener("visibilitychange",function(){document.hidden||(we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu())}),setInterval(function(){document.hidden||(we(),ne(),ve(),Qe(),Qd(),Qp(),Qh(),Qv(),Qu())},3e4),window.__insighterRerender=function(){S(jp),S(jh),S(jv),S(jd),S(je),S(ju)}}();</script><img src="https://smalleasytools.com/hit/insighterplus-site.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;" aria-hidden="true">
+<style>
+#iaBtn{position:fixed;right:22px;bottom:22px;z-index:9998;width:58px;height:58px;border:none;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,#C41632,#74182B 55%,#172B46);color:#E9EDF4;font-size:24px;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 2px rgba(75,145,200,.45);animation:iaFloat 3.2s ease-in-out infinite;transition:transform .25s}
+#iaBtn:hover{transform:scale(1.07)}
+@keyframes iaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#iaPanel{position:fixed;right:22px;bottom:92px;z-index:9999;width:min(392px,calc(100vw - 24px));height:min(600px,calc(100dvh - 130px));display:flex;flex-direction:column;background:linear-gradient(165deg,#0B1930,#050D1B 70%);border:1px solid rgba(75,145,200,.4);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;opacity:0;pointer-events:none;transform:translateY(16px) scale(.97);transform-origin:bottom right;transition:opacity .3s,transform .3s;font-family:inherit}
+#iaPanel.open{opacity:1;pointer-events:auto;transform:none}
+.ia-head{flex:none;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(23,43,70,.55);border-bottom:1px solid rgba(75,145,200,.25)}
+.ia-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#4B91C8,#172B46 65%,#050D1B);border:2px solid rgba(196,22,50,.7);color:#E9EDF4;font-weight:800;font-size:17px;animation:iaBob 2.8s ease-in-out infinite}
+@keyframes iaBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-3deg)}75%{transform:translateY(-3px) rotate(3deg)}}
+.ia-head h3{margin:0;color:#E9EDF4;font-size:17px}
+.ia-head p{margin:2px 0 0;color:#8D9AAF;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.ia-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block}
+#iaClose{margin-left:auto;background:none;border:none;color:#8D9AAF;font-size:20px;cursor:pointer}
+#iaMsgs{flex:1;min-height:0;overflow-y:auto;padding:18px 16px 14px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.ia-msg{flex:none;max-width:88%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.65;animation:iaIn .35s ease both;white-space:pre-line}
+@keyframes iaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ia-bot{align-self:flex-start;background:rgba(23,43,70,.75);color:#E9EDF4;border:1px solid rgba(75,145,200,.25);border-bottom-left-radius:6px}
+.ia-user{align-self:flex-end;background:linear-gradient(135deg,#C41632,#74182B);color:#fff;border-bottom-right-radius:6px}
+.ia-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ia-links a{color:#9fd0f5;border:1px solid rgba(75,145,200,.55);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:13px}
+.ia-chips{flex:none;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.ia-chips::-webkit-scrollbar{display:none}
+.ia-chips button{flex:none;white-space:nowrap;background:rgba(23,43,70,.6);color:#E9EDF4;border:1px solid rgba(75,145,200,.4);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:13px}
+.ia-chips button:hover{border-color:#C41632}
+.ia-form{flex:none;display:flex;gap:10px;padding:12px 14px 14px;border-top:1px solid rgba(75,145,200,.2)}
+#iaInput{flex:1;background:rgba(5,13,27,.7);border:1px solid rgba(75,145,200,.4);border-radius:999px;padding:12px 16px;color:#E9EDF4;font-size:14.5px;outline:none}
+#iaInput:focus{border-color:#4B91C8}
+#iaSend{width:46px;height:46px;border:none;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,#C41632,#74182B);color:#fff;font-size:18px}
+.ia-typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#4B91C8;animation:iaBlink 1s infinite}
+.ia-typing span:nth-child(2){animation-delay:.15s}.ia-typing span:nth-child(3){animation-delay:.3s}
+@keyframes iaBlink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:560px){#iaPanel{right:12px;left:12px;width:auto;bottom:92px;height:min(600px,calc(100dvh - 130px))}#iaBtn{right:16px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){#iaBtn,.ia-avatar{animation:none}}
+</style>
+<button id="iaBtn" aria-label="Open Insighter+ assistant" title="Nexus — Insighter+ assistant">&#10022;</button>
+<div id="iaPanel" role="dialog" aria-label="Nexus Insighter+ assistant">
+  <div class="ia-head">
+    <div class="ia-avatar">N+</div>
+    <div><h3>Nexus</h3><p><span class="ia-dot"></span>Insighter+ assistant</p></div>
+    <button id="iaClose" aria-label="Close">&times;</button>
+  </div>
+  <div id="iaMsgs"></div>
+  <div class="ia-chips">
+    <button type="button">USD price</button>
+    <button type="button">Gold price</button>
+    <button type="button">Bitcoin</button>
+    <button type="button">Market summary</button>
+    <button type="button">Latest articles</button>
+    <button type="button">سعر الدولار</button>
+    <button type="button">سعر الذهب</button>
+  </div>
+  <form class="ia-form" id="iaForm">
+    <input id="iaInput" type="text" placeholder="Ask Nexus about markets..." autocomplete="off">
+    <button id="iaSend" type="submit" aria-label="Send">&#10148;</button>
+  </form>
+</div>
+<script>
+(function(){
+  "use strict";
+  var btn=document.getElementById("iaBtn"),panel=document.getElementById("iaPanel"),
+      msgs=document.getElementById("iaMsgs"),form=document.getElementById("iaForm"),
+      input=document.getElementById("iaInput"),greeted=false,live=null,lastTopic="";
+  function fmt(n,d){if(n==null||isNaN(n))return "—";return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d});}
+  function loadLive(){
+    return fetch("data/live.json",{cache:"no-store"}).then(function(r){return r.json();})
+      .then(function(j){live=j;return j;}).catch(function(){return null;});
+  }
+  loadLive();
+  function add(text,who,links){
+    var d=document.createElement("div");d.className="ia-msg "+(who==="user"?"ia-user":"ia-bot");
+    d.textContent=text;
+    if(links&&links.length){
+      var w=document.createElement("div");w.className="ia-links";
+      links.forEach(function(l){var a=document.createElement("a");a.textContent=l[0];a.href=l[1];w.appendChild(a);});
+      d.appendChild(w);
+    }
+    msgs.appendChild(d);
+    requestAnimationFrame(function(){msgs.scrollTo({top:msgs.scrollHeight,behavior:"smooth"});});
+    return d;
+  }
+  function reply(text,links){
+    var t=add("","bot");t.innerHTML='<span class="ia-typing"><span></span><span></span><span></span></span>';
+    setTimeout(function(){t.remove();add(text,"bot",links);},650);
+  }
+  function ar(q){return /[\u0600-\u06FF]/.test(q);}
+  function answer(qRaw){
+    var q=qRaw.toLowerCase(),isAr=ar(qRaw);
+    function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
+    var s=live&&live.syria?live.syria:{},usd=s.usd||{},gold=s.gold21k||{};
+    if(has("hello","hi ","hey","مرحبا","اهلا","أهلا","سلام"))
+      return reply(isAr?"أهلاً بك في إنسايتر+. أنا نيكسوس، أجيبك عن أسعار الدولار والذهب والعملات الرقمية وألخص لك السوق. عمّ تسأل اليوم؟":"Hello, and welcome to Insighter+. I am Nexus. Ask me about the dollar, gold, crypto, or for a quick market summary.");
+    if(has("who are you","your name","من انت","مين انت"))
+      return reply(isAr?"أنا نيكسوس، مساعد إنسايتر+ على هذا الموقع. أقرأ الأرقام المباشرة وأشرحها بلغة بسيطة.":"I am Nexus, the Insighter+ assistant on this site. I read the live numbers and explain them in plain language.");
+    if(has("thank","شكرا","شكراً"))
+      return reply(isAr?"على الرحب والسعة. اسألني متى شئت عن أي رقم في السوق.":"You are very welcome. Ask me about any market number, any time.");
+    if(has("dollar","usd","دولار")){
+      lastTopic="usd";
+      if(usd.parallel_sell)return reply(isAr?
+        "الدولار في السوق الموازية: شراء "+fmt(usd.parallel_buy)+" وبيع "+fmt(usd.parallel_sell)+" ل.س. أما المركزي: شراء "+fmt(usd.central_buy)+" وبيع "+fmt(usd.central_sell)+" ل.س. هل تريد سعر اليورو أيضاً؟":
+        "US dollar, parallel market: buy "+fmt(usd.parallel_buy)+", sell "+fmt(usd.parallel_sell)+" SYP. Central Bank: buy "+fmt(usd.central_buy)+", sell "+fmt(usd.central_sell)+" SYP. Would you like the euro as well?");
+      return reply(isAr?"الأرقام المباشرة تُحمَّل الآن، جرّب بعد ثوانٍ.":"Live numbers are still loading; please try again in a few seconds.");
+    }
+    if(has("euro","eur","يورو")){
+      var e=(s.currencies||[]).filter(function(c){return c.code==="EUR";})[0];
+      if(e)return reply(isAr?"اليورو في السوق الموازية: شراء "+fmt(e.parallel_buy)+" وبيع "+fmt(e.parallel_sell)+" ل.س.":"Euro, parallel market: buy "+fmt(e.parallel_buy)+", sell "+fmt(e.parallel_sell)+" SYP.");
+    }
+    if(has("gold","ذهب","دهب")){
+      lastTopic="gold";
+      if(gold.sell)return reply(isAr?
+        "ذهب عيار 21: شراء "+fmt(gold.buy)+" وبيع "+fmt(gold.sell)+" ل.س للغرام. الأونصة عالمياً عند "+fmt(s.gold_ounce_usd)+" دولار. هل تريد ملخص السوق كاملاً؟":
+        "21-karat gold: buy "+fmt(gold.buy)+", sell "+fmt(gold.sell)+" SYP per gram. The global ounce is at $"+fmt(s.gold_ounce_usd)+". Would you like the full market summary?");
+      return reply(isAr?"الأرقام المباشرة تُحمَّل الآن، جرّب بعد ثوانٍ.":"Live numbers are still loading; please try again in a few seconds.");
+    }
+    if(has("bitcoin","btc","بيتكوين","crypto","عملات رقمية","كريبتو")){
+      var b=live&&live.crypto?live.crypto.BTC:null,eth=live&&live.crypto?live.crypto.ETH:null;
+      if(b)return reply(isAr?
+        "بيتكوين عند "+fmt(b.price)+" دولار ("+(b.change_24h>=0?"+":"")+fmt(b.change_24h)+"% خلال 24 ساعة)"+(eth?"، وإيثيريوم عند "+fmt(eth.price)+" دولار.":" ."):
+        "Bitcoin is at $"+fmt(b.price)+" ("+(b.change_24h>=0?"+":"")+fmt(b.change_24h)+"% in 24 hours)"+(eth?", and Ethereum is at $"+fmt(eth.price)+".":"."));
+    }
+    if(has("summary","market","ملخص","السوق","أخبار")){
+      if(usd.parallel_sell)return reply(isAr?
+        "ملخص سريع: الدولار الموازي بيع "+fmt(usd.parallel_sell)+" ل.س، ذهب 21 بيع "+fmt(gold.sell)+" ل.س للغرام، والأونصة "+fmt(s.gold_ounce_usd)+" دولار. التفاصيل والتحليلات في أقسام الموقع ومقالات اليوم.":
+        "Quick summary: parallel dollar sell "+fmt(usd.parallel_sell)+" SYP, 21k gold sell "+fmt(gold.sell)+" SYP per gram, ounce at $"+fmt(s.gold_ounce_usd)+". Full detail and analysis are in the site sections and today's articles.");
+      return reply(isAr?"الأرقام المباشرة تُحمَّل الآن، جرّب بعد ثوانٍ.":"Live numbers are still loading; please try again in a few seconds.");
+    }
+    if(has("article","articles","مقال","مقالات"))
+      return reply(isAr?"تنشر إنسايتر+ ثلاث مقالات يومياً: سوريا والشرق الأوسط والعالم، بالعربية والإنكليزية. تجدها في قسم Behind the Numbers في هذا الموقع.":"Insighter+ publishes three articles a day, Syria, the Middle East, and the world, in English and Arabic. You will find them in the Behind the Numbers section on this site.");
+    if(has("founder","owner","badr","مؤسس","بدر"))
+      return reply(isAr?"مؤسس إنسايتر+ هو مستر بدر حكيم، محترف في البنوك والتمويل. موقعه الشخصي يعرّف به أكثر.":"Insighter+ was founded by Mr. Badr Hakim, a finance and banking professional.",[["Mr. Badr's website","https://bdr-hk.github.io/"]]);
+    if(has("app","android","تطبيق"))
+      return reply(isAr?"تطبيق إنسايتر+ لأندرويد متاح للتنزيل من هذا الموقع، مع إشعارات صباحية ومسائية بالأسعار.":"The Insighter+ Android app is available to download from this site, with morning and evening price notifications.",[["Download the app","downloads/insighter-plus-app.apk"]]);
+    if(has("inflation","تضخم"))
+      return reply(isAr?"التضخم يعني أن النقود تفقد قوتها الشرائية مع الوقت. لهذا متابعة أسعار الصرف والذهب تساعد على فهم قيمة المدخرات الحقيقية.":"Inflation means money loses buying power over time, which is why following exchange rates and gold helps you understand the real value of savings.");
+    if(has("saving","save","ادخار","توفير"))
+      return reply(isAr?"ابدأ بمبلغ صغير ثابت كلما وصلك الدخل، قبل أن يبدأ الإنفاق. الانتظام أهم من الحجم.":"Start with a small fixed amount whenever income arrives, before spending begins. Regularity beats size.");
+    if(has("yes","ok","نعم","تمام","اي")&&lastTopic==="usd")return answer(isAr?"يورو":"euro");
+    if(has("yes","ok","نعم","تمام","اي")&&lastTopic==="gold")return answer(isAr?"ملخص السوق":"market summary");
+    return reply(isAr?
+      "سؤال وجيه. أستطيع الإجابة بدقة عن الدولار واليورو والذهب وبيتكوين وملخص السوق ومقالات إنسايتر+. جرّب أن تسألني عن واحد منها، أو صِغ سؤالك بكلمات أكثر.":
+      "Good question. I answer precisely about the dollar, euro, gold, Bitcoin, the market summary, and Insighter+ articles. Try one of those, or tell me a little more.");
+  }
+  function ask(text){
+    if(!text.trim())return;
+    add(text,"user");
+    if(!live){loadLive().then(function(){answer(text);});}else{answer(text);}
+  }
+  btn.addEventListener("click",function(){
+    panel.classList.toggle("open");
+    if(panel.classList.contains("open")&&!greeted){
+      greeted=true;loadLive();
+      reply("Hello, I am Nexus, the Insighter+ assistant. Ask me about the dollar, gold, Bitcoin, or tap a suggestion below. أهلاً بك، اسألني بالعربية أو الإنكليزية.");
+    }
+    if(panel.classList.contains("open"))setTimeout(function(){input.focus();},320);
+  });
+  document.getElementById("iaClose").addEventListener("click",function(){panel.classList.remove("open");});
+  form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";ask(v);});
+  panel.querySelectorAll(".ia-chips button").forEach(function(b){
+    b.addEventListener("click",function(){ask(b.textContent);});
+  });
+})();
+</script>
+</body>
 </html>
