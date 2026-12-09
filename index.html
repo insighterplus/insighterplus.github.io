@@ -953,13 +953,18 @@ function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store"
   "use strict";
   var btn=document.getElementById("iaBtn"),panel=document.getElementById("iaPanel"),
       msgs=document.getElementById("iaMsgs"),form=document.getElementById("iaForm"),
-      input=document.getElementById("iaInput"),greeted=false,live=null,lastTopic="";
+      input=document.getElementById("iaInput"),greeted=false,live=null,lastTopic="",extra={articles:[],decisions:[],history:[],events:[]},visitorName="";
   function fmt(n,d){if(n==null||isNaN(n))return "—";return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d});}
   function loadLive(){
     return fetch("data/live.json",{cache:"no-store"}).then(function(r){return r.json();})
       .then(function(j){live=j;return j;}).catch(function(){return null;});
   }
   loadLive();
+  [["articles","articles"],["decisions","decisions"],["usd-history","history"],["upcoming-events","events"]].forEach(function(pair){
+    fetch("data/"+pair[0]+".json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      extra[pair[1]]=j.articles||j.decisions||j.points||j.events||[];
+    }).catch(function(){});
+  });
   function add(text,who,links){
     var d=document.createElement("div");d.className="ia-msg "+(who==="user"?"ia-user":"ia-bot");
     d.textContent=text;
@@ -1056,6 +1061,53 @@ function Qa(){try{fetch("data/app-version.json?_t="+Date.now(),{cache:"no-store"
       return reply(isAr?"ابدأ بمبلغ صغير ثابت كلما وصلك الدخل، قبل أن يبدأ الإنفاق. الانتظام أهم من الحجم.":"Start with a small fixed amount whenever income arrives, before spending begins. Regularity beats size.");
     if(has("yes","ok","نعم","تمام","اي")&&lastTopic==="usd")return answer(isAr?"يورو":"euro");
     if(has("yes","ok","نعم","تمام","اي")&&lastTopic==="gold")return answer(isAr?"ملخص السوق":"market summary");
+    var nameMatch=qRaw.match(/(?:my name is|i am|أنا اسمي|اسمي)\s+([A-Za-z\u0600-\u06FF]{2,20})/i);
+    if(nameMatch){visitorName=nameMatch[1];return reply(isAr?"تشرفت بمعرفتك يا "+visitorName+". اسألني عن أي سعر أو مقال أو قرار.":"Pleased to meet you, "+visitorName+". Ask me about any price, article, or decision.");}
+    if(has("how are you","كيفك","كيف حالك"))
+      return reply(isAr?"بخير، شكراً لسؤالك"+(visitorName?" يا "+visitorName:"")+". الأرقام محدثة وأنا جاهز. عمّ تبحث اليوم؟":"I am well, thank you"+(visitorName?", "+visitorName:"")+". The numbers are fresh and I am ready. What are you looking for today?");
+    if(has("latest article","new article","آخر مقال","احدث مقال","أحدث مقال")){
+      var a0=extra.articles[0];
+      if(a0)return reply((isAr?"أحدث مقال: ":"Latest article: ")+(isAr?(a0.title_ar||a0.title):a0.title)+" ("+a0.date+")",[["Read · اقرأ","#/article/"+a0.slug]]);
+    }
+    if(has("latest decision","central bank decision","آخر قرار","احدث قرار","أحدث قرار","قرار المركزي")){
+      var d0=extra.decisions[0];
+      if(d0)return reply((isAr?"أحدث قرار: ":"Latest decision: ")+(isAr?(d0.title_ar||d0.title_en):(d0.title_en||d0.title_ar))+" ("+d0.date+")");
+    }
+    if(has("history","last 30","trend","حركة الدولار","آخر شهر","اتجاه")){
+      var pts=extra.history.slice(-30);
+      if(pts.length>1){var f0=pts[0],l0=pts[pts.length-1],ch=(l0.sell-f0.sell)/f0.sell*100;
+        return reply(isAr?"الدولار الموازي خلال آخر "+pts.length+" يوماً: من "+fmt(f0.sell)+" إلى "+fmt(l0.sell)+" ل.س ("+(ch>=0?"+":"")+fmt(ch,1)+"%). الرسم الكامل في قسم الأدوات أسفل الصفحة.":
+        "Parallel dollar over the last "+pts.length+" days: "+fmt(f0.sell)+" to "+fmt(l0.sell)+" SYP ("+(ch>=0?"+":"")+fmt(ch,1)+"%). The full chart is in the Tools section below.");}
+    }
+    if(has("compare","gap","difference","قارن","الفرق","فجوة")){
+      if(usd.parallel_sell){var gap=(usd.parallel_sell-usd.central_sell)/usd.central_sell*100;
+        return reply(isAr?"الموازي بيع "+fmt(usd.parallel_sell)+" والمركزي بيع "+fmt(usd.central_sell)+" ل.س، والفجوة "+fmt(gap,1)+"%.":"Parallel sell "+fmt(usd.parallel_sell)+", central sell "+fmt(usd.central_sell)+" SYP, a gap of "+fmt(gap,1)+"%.");}
+    }
+    var curList=s.currencies||[];
+    for(var ci=0;ci<curList.length;ci++){
+      var cc=curList[ci];
+      if(q.indexOf(cc.code.toLowerCase())>-1||(cc.name&&q.indexOf(cc.name.toLowerCase())>-1)){
+        return reply(isAr?cc.code+" في السوق الموازية: شراء "+fmt(cc.parallel_buy)+" وبيع "+fmt(cc.parallel_sell)+" ل.س. المركزي: شراء "+fmt(cc.central_buy)+" وبيع "+fmt(cc.central_sell)+" ل.س.":
+          cc.code+" parallel: buy "+fmt(cc.parallel_buy)+", sell "+fmt(cc.parallel_sell)+" SYP. Central: buy "+fmt(cc.central_buy)+", sell "+fmt(cc.central_sell)+" SYP.");
+      }
+    }
+    var cryptoMap={ethereum:"ETH",solana:"SOL",xrp:"XRP",bnb:"BNB",dogecoin:"DOGE",cardano:"ADA",إيثيريوم:"ETH",سولانا:"SOL"};
+    for(var cn in cryptoMap){
+      if(q.indexOf(cn)>-1&&live&&live.crypto&&live.crypto[cryptoMap[cn]]){
+        var cv=live.crypto[cryptoMap[cn]];
+        return reply(cv.name+": $"+fmt(cv.price)+" ("+(cv.change_24h>=0?"+":"")+fmt(cv.change_24h)+"% / 24h)");
+      }
+    }
+    if(has("all prices","everything","كل الأسعار","الأسعار كلها")){
+      if(usd.parallel_sell)return reply(isAr?
+        "الدولار الموازي "+fmt(usd.parallel_sell)+"، المركزي "+fmt(usd.central_sell)+"، ذهب 21 "+fmt(gold.sell)+" ل.س، الأونصة "+fmt(s.gold_ounce_usd)+" دولار، بيتكوين "+fmt(live.crypto.BTC.price)+" دولار.":
+        "Parallel USD "+fmt(usd.parallel_sell)+", central "+fmt(usd.central_sell)+", gold 21k "+fmt(gold.sell)+" SYP, ounce $"+fmt(s.gold_ounce_usd)+", Bitcoin $"+fmt(live.crypto.BTC.price)+".");
+    }
+    if(has("tool","tools","calculator","أدوات","حاسبة","محول"))
+      return reply(isAr?"قسم الأدوات أسفل الصفحة فيه محول عملات وحاسبة ذهب وتنبيه سعر ورسم حركة الدولار وبطاقة صباح وبحث. مرّر للأسفل لتجربتها.":
+        "The Tools section below has a currency converter, gold calculator, price alert, dollar chart, morning card, and search. Scroll down to try them.");
+    if(has("bye","goodbye","مع السلامة","وداعا","وداعاً"))
+      return reply(isAr?"إلى اللقاء"+(visitorName?" يا "+visitorName:"")+". أرقام إنسايتر+ بانتظارك دائماً.":"Goodbye"+(visitorName?", "+visitorName:"")+". Insighter+ numbers are always here for you.");
     return reply(isAr?
       "سؤال وجيه. أستطيع الإجابة بدقة عن الدولار واليورو والذهب وبيتكوين وملخص السوق ومقالات إنسايتر+. جرّب أن تسألني عن واحد منها، أو صِغ سؤالك بكلمات أكثر.":
       "Good question. I answer precisely about the dollar, euro, gold, Bitcoin, the market summary, and Insighter+ articles. Try one of those, or tell me a little more.");
