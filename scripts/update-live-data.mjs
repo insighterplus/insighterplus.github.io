@@ -367,8 +367,14 @@ async function fetchLirascope() {
 // page gives a single 21k mid price (cross-check only).
 async function fetchSYPNow() {
   const html = await fetchText('https://sypnow.com/en/currency/usd', { headers: { 'User-Agent': BROWSER_UA } });
-  const buyM = html.match(/Buy Price<\/div><div[^>]*>([\d,.]+)/);
-  const sellM = html.match(/Sell Price<\/div><div[^>]*>([\d,.]+)/);
+  let buyM = html.match(/Buy Price<\/div><div[^>]*>([\d,.]+)/);
+  let sellM = html.match(/Sell Price<\/div><div[^>]*>([\d,.]+)/);
+  if (!buyM || !sellM) {
+    // SYPNow redesign (Dec 2026): the Buy/Sell cards are gone; the rates now
+    // sit in the meta description — "Buy 154.75, sell 155.25. Updated Dec 11, 08:43."
+    const meta = html.match(/Buy\s+([\d,.]+),\s*sell\s+([\d,.]+)/);
+    if (meta) { buyM = [null, meta[1]]; sellM = [null, meta[2]]; }
+  }
   if (!buyM || !sellM) throw new Error('SYPNow USD buy/sell not found');
   const usd = { buy: num(buyM[1]), sell: num(sellM[1]) };
   if (!usd.buy || !usd.sell) throw new Error('SYPNow USD values invalid');
@@ -376,6 +382,12 @@ async function fetchSYPNow() {
   let gold21kMid = null;
   const g = goldHtml.match(/one gram of 21K gold<\/h2><p[^>]*>([\d,.]+)/);
   if (g) gold21kMid = num(g[1]);
+  if (!gold21kMid) {
+    // Same redesign: the 21k mid now sits in the gold page meta description —
+    // "21K gold in Syria today: 15,944 new SYP per gram (102.87 USD)".
+    const gm = goldHtml.match(/21K gold in Syria today:\s*([\d,]+)\s*new SYP per gram/);
+    if (gm) gold21kMid = num(gm[1]);
+  }
   return { usd, gold21kMid };
 }
 
