@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T12:48:49.231Z",
+  "fetched_at": "2026-12-23T12:58:55.500Z",
   "bulletin": "240",
   "bulletin_date": "2026-12-23",
   "syria": {
@@ -14,7 +14,7 @@
       "sell": 14650,
       "change_vs_yesterday": -400
     },
-    "gold_ounce_usd": 3600.76,
+    "gold_ounce_usd": 3599.29,
     "currencies": [
       {
         "code": "USD",
@@ -234,8 +234,8 @@
         "central_buy": 0.0802,
         "central_sell": 0.0809,
         "central_mid": 0.0806,
-        "parallel_buy": 0.0936,
-        "parallel_sell": 0.095,
+        "parallel_buy": 0.0942,
+        "parallel_sell": 0.0957,
         "central_derived": true
       },
       {
@@ -493,7 +493,7 @@
       "sell": 12500,
       "usd_per_gram": 85.52
     },
-    "silver_ounce_usd": 41.33,
+    "silver_ounce_usd": 41.31,
     "last_updated": "2026-12-23",
     "cross_check": {
       "usd": {
@@ -503,14 +503,14 @@
           "sell": 145
         },
         "lirascope": {
-          "buy": 142,
-          "sell": 144
+          "buy": 143,
+          "sell": 145
         },
         "sypnow": {
-          "buy": 142,
-          "sell": 144
+          "buy": 143,
+          "sell": 145
         },
-        "diverged": true
+        "diverged": false
       },
       "gold21k_mid": {
         "sp_today": 14500,
@@ -518,14 +518,14 @@
         "sypnow": null,
         "diverged": true
       },
-      "checked_at": "2026-12-23T12:48:49.231Z"
+      "checked_at": "2026-12-23T12:58:55.500Z"
     },
     "gold": {
       "karats": {
         "14": {
-          "buy": 9656,
-          "sell": 9799,
-          "usd_per_gram": 67.09
+          "buy": 9652,
+          "sell": 9795,
+          "usd_per_gram": 67.06
         },
         "18": {
           "buy": 12300,
@@ -543,10 +543,10 @@
           "usd_per_gram": 115.17
         }
       },
-      "ounce_usd": 3600.76
+      "ounce_usd": 3599.29
     },
     "silver": {
-      "ounce_usd": 41.33
+      "ounce_usd": 41.31
     },
     "parallel": {
       "cities": {
@@ -574,7 +574,7 @@
         }
       },
       "source": "Lira Today (sp-today.com)",
-      "fetched_at": "2026-12-23T12:48:49.231Z"
+      "fetched_at": "2026-12-23T12:58:55.500Z"
     }
   },
   "global_analysis": "Wall Street eased during Tuesday's session, the S&P 500 down 0.73% to 7,295.15 points and the Nasdaq 100 down 1.86% to 27,379.15 as chip stocks slid, while European indices advanced. Bitcoin held near $45,281, spot gold eased 0.43% to $3,600.89 an ounce, and the Fear and Greed Index deepened to 12, in extreme fear.",
@@ -628,20 +628,19 @@
     }
   ],
   "meta": {
-    "fetched_at": "2026-12-23T12:48:49.231Z",
+    "fetched_at": "2026-12-23T12:58:55.500Z",
     "groups": {
       "syria_parallel": {
         "source": "Lira Today (sp-today.com)",
         "source_ar": "الليرة اليوم",
-        "fetched_at": "2026-12-23T12:38:55.546Z",
-        "status": "stale",
-        "note": "Cross-check divergence: lirascope USD 142/144 vs sp-today 143/145; sypnow USD 142/144 vs sp-today 143/145"
+        "fetched_at": "2026-12-23T12:58:55.500Z",
+        "status": "live"
       },
       "syria_central": {
         "source": "Central Bank of Syria — official bulletin",
         "source_ar": "مصرف سورية المركزي — النشرة الرسمية",
         "fetched_at": "2026-12-23T12:48:49.231Z",
-        "status": "live"
+        "status": "stale"
       },
       "syria_gold": {
         "source": "Lira Today (sp-today.com)",
@@ -653,50 +652,50 @@
       "crypto": {
         "source": "CoinGecko",
         "source_ar": "كوين غيكو",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       },
       "fx": {
         "source": "Frankfurter / ECB",
         "source_ar": "فرانكفورتر / البنك المركزي الأوروبي",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       },
       "stocks": {
         "source": "Yahoo Finance",
         "source_ar": "ياهو فاينانس",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       },
       "metals": {
         "source": "goldprice.dev — gold & silver spot",
         "source_ar": "غولد برايس — الذهب والفضة الفوري",
-        "fetched_at": "2026-12-23T12:33:00.615654+00:00",
+        "fetched_at": "2026-12-23T12:44:00.74711+00:00",
         "status": "live"
       },
       "gulf": {
         "source": "TradingView · Yahoo Finance · Trading Economics",
         "source_ar": "تريدينغ فيو · ياهو فاينانس · تريدينغ إيكونوميكس",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live",
         "note": "QSE is single-source (Trading Economics) — unverified"
       },
       "fear_greed": {
         "source": "alternative.me — Fear & Greed Index",
         "source_ar": "مؤشر الخوف والطمع",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       },
       "news": {
         "source": "BBC Business",
         "source_ar": "بي بي سي للأعمال",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       },
       "events": {
         "source": "Forex Factory",
         "source_ar": "فوريكس فاكتوري",
-        "fetched_at": "2026-12-23T12:48:49.231Z",
+        "fetched_at": "2026-12-23T12:58:55.500Z",
         "status": "live"
       }
     }
@@ -704,38 +703,38 @@
   "crypto": {
     "BTC": {
       "name": "Bitcoin",
-      "price": 47338,
-      "change_24h": 4.65
+      "price": 47233,
+      "change_24h": 4.52
     },
     "ETH": {
       "name": "Ethereum",
-      "price": 1522.81,
-      "change_24h": 4.01
+      "price": 1521.2,
+      "change_24h": 3.89
     },
     "SOL": {
       "name": "Solana",
-      "price": 59.26,
-      "change_24h": 3.57
+      "price": 59.08,
+      "change_24h": 3.21
     },
     "XRP": {
       "name": "XRP",
-      "price": 0.767961,
-      "change_24h": 3.49
+      "price": 0.766355,
+      "change_24h": 3.46
     },
     "BNB": {
       "name": "BNB",
-      "price": 452.01,
-      "change_24h": 2.23
+      "price": 451.66,
+      "change_24h": 2.16
     },
     "DOGE": {
       "name": "Dogecoin",
-      "price": 0.04948085,
-      "change_24h": 4.52
+      "price": 0.04936638,
+      "change_24h": 4.27
     },
     "ADA": {
       "name": "Cardano",
-      "price": 0.127077,
-      "change_24h": 2.53
+      "price": 0.126905,
+      "change_24h": 2.46
     }
   },
   "fx": {
@@ -970,12 +969,12 @@
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
-      "price": 106.349,
-      "change": 2.03,
-      "change_pct": 0.23,
+      "price": 106.311,
+      "change": 1.99,
+      "change_pct": 0.19,
       "previous_close": 104.32,
       "currency": "USD",
-      "asOf": "2026-12-23T12:38:58.000Z",
+      "asOf": "2026-12-23T12:49:39.000Z",
       "spark": [
         104.32,
         103.81,
@@ -997,17 +996,17 @@
         106.05,
         106.29,
         106.16,
-        106.35
+        106.31
       ]
     },
     "^FTSE": {
       "symbol": "^FTSE",
-      "price": 10901.01,
-      "change": 420.21,
-      "change_pct": 0.91,
+      "price": 10897.97,
+      "change": 417.17,
+      "change_pct": 0.89,
       "previous_close": 10480.8,
       "currency": "GBP",
-      "asOf": "2026-12-23T12:33:58.000Z",
+      "asOf": "2026-12-23T12:44:40.000Z",
       "spark": [
         10480.8,
         10467.1,
@@ -1030,17 +1029,17 @@
         10596.3,
         10684.8,
         10753.5,
-        10901.01
+        10897.97
       ]
     },
     "^GDAXI": {
       "symbol": "^GDAXI",
-      "price": 26326.75,
-      "change": 989.48,
-      "change_pct": 1.49,
+      "price": 26327.71,
+      "change": 990.44,
+      "change_pct": 1.5,
       "previous_close": 25337.27,
       "currency": "EUR",
-      "asOf": "2026-12-23T12:33:58.000Z",
+      "asOf": "2026-12-23T12:44:41.000Z",
       "spark": [
         25337.27,
         25017.81,
@@ -1063,7 +1062,7 @@
         25175.51,
         25464.88,
         25786.97,
-        26326.75
+        26327.71
       ]
     },
     "^N225": {
@@ -1286,12 +1285,12 @@
     },
     "^FCHI": {
       "symbol": "^FCHI",
-      "price": 8351.93,
-      "change": 307.09,
-      "change_pct": 1.03,
+      "price": 8350.3,
+      "change": 305.46,
+      "change_pct": 1.01,
       "previous_close": 8044.84,
       "currency": "EUR",
-      "asOf": "2026-12-23T12:33:45.000Z",
+      "asOf": "2026-12-23T12:44:30.000Z",
       "spark": [
         8044.84,
         8040.49,
@@ -1314,7 +1313,7 @@
         8074.45,
         8154.31,
         8221.56,
-        8351.93
+        8350.3
       ]
     },
     "000001.SS": {
@@ -1397,27 +1396,27 @@
   "metals": {
     "GC=F": {
       "symbol": "GC=F",
-      "price": 3596.79,
+      "price": 3600.76,
       "change_pct": 0.12,
       "previous_close": 3599.39,
       "currency": "USD",
       "source": "goldprice.dev",
       "basis": "spot",
-      "computed_at": "2026-12-23T12:33:00.615654+00:00"
+      "computed_at": "2026-12-23T12:44:00.74711+00:00"
     },
     "SI=F": {
       "symbol": "SI=F",
-      "price": 41.277,
+      "price": 41.327,
       "change_pct": null,
       "previous_close": null,
       "currency": "USD",
       "source": "goldprice.dev",
       "basis": "spot",
-      "computed_at": "2026-12-23T12:33:00.615654+00:00"
+      "computed_at": "2026-12-23T12:44:00.74711+00:00"
     },
     "XAU": {
       "symbol": "XAU",
-      "price": 3596.79,
+      "price": 3600.76,
       "change_pct": 0.12,
       "previous_close": 3599.39,
       "currency": "USD",
@@ -1425,15 +1424,15 @@
       "label": "Gold spot (XAU/USD)",
       "source": "goldprice.dev",
       "basis": "spot",
-      "computed_at": "2026-12-23T12:33:00.615654+00:00",
+      "computed_at": "2026-12-23T12:44:00.74711+00:00",
       "cross_check": {
-        "goldprice_dev": 3596.79,
-        "xaus": 3600.659912
+        "goldprice_dev": 3600.76,
+        "xaus": 3598.439941
       }
     },
     "XAG": {
       "symbol": "XAG",
-      "price": 41.277,
+      "price": 41.327,
       "change_pct": null,
       "previous_close": null,
       "currency": "USD",
@@ -1441,10 +1440,10 @@
       "label": "Silver spot (XAG/USD)",
       "source": "goldprice.dev",
       "basis": "spot",
-      "computed_at": "2026-12-23T12:33:00.615654+00:00",
+      "computed_at": "2026-12-23T12:44:00.74711+00:00",
       "cross_check": {
-        "goldprice_dev": 41.277,
-        "xaus": 41.349499
+        "goldprice_dev": 41.327,
+        "xaus": 41.345501
       }
     },
     "gold_history_30d": [
@@ -1645,14 +1644,14 @@
     },
     "BZ=F": {
       "symbol": "BZ=F",
-      "price": 89.06,
-      "change": -2.28,
-      "change_pct": -2.5,
+      "price": 89.01,
+      "change": -2.33,
+      "change_pct": -2.55,
       "previous_close": 91.34,
       "currency": "USD",
-      "asOf": "2026-12-23T12:38:51.000Z",
+      "asOf": "2026-12-23T12:48:28.000Z",
       "label": "Brent crude",
-      "change_abs": -2.28
+      "change_abs": -2.33
     },
     "QAT": {
       "symbol": "QAT",
@@ -1707,14 +1706,14 @@
     },
     "CL=F": {
       "symbol": "CL=F",
-      "price": 82.07,
-      "change": -2.27,
-      "change_pct": -2.69,
+      "price": 82.04,
+      "change": -2.3,
+      "change_pct": -2.73,
       "previous_close": 84.34,
       "currency": "USD",
-      "asOf": "2026-12-23T12:38:56.000Z",
+      "asOf": "2026-12-23T12:49:35.000Z",
       "label": "WTI crude",
-      "change_abs": -2.27
+      "change_abs": -2.3
     }
   },
   "fear_greed": {
@@ -1774,173 +1773,174 @@
   "sources": {
     "sp_today": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:50.037Z"
+      "fetched_at": "2026-12-23T12:58:56.335Z"
     },
     "lirascope": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:51.973Z"
+      "fetched_at": "2026-12-23T12:58:57.797Z"
     },
     "sypnow": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:52.700Z"
+      "fetched_at": "2026-12-23T12:58:58.576Z"
     },
     "central_bank": {
-      "status": "ok",
-      "fetched_at": "2026-12-23T12:48:54.490Z"
+      "status": "stale",
+      "fetched_at": "2026-12-23T12:59:34.557Z",
+      "error": "TypeError: fetch failed"
     },
     "telegram_sycbos": {
       "status": "stale",
-      "fetched_at": "2026-12-23T12:48:58.155Z",
+      "fetched_at": "2026-12-23T12:59:39.295Z",
       "error": "Error: OCR validation failed: missing currencies: DKK"
     },
     "coingecko": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.238Z"
+      "fetched_at": "2026-12-23T12:59:39.431Z"
     },
     "frankfurter": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.238Z"
+      "fetched_at": "2026-12-23T12:59:39.431Z"
     },
     "yahoo:^GSPC": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.348Z"
+      "fetched_at": "2026-12-23T12:59:39.722Z"
     },
     "yahoo:^NDX": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.413Z"
+      "fetched_at": "2026-12-23T12:59:39.822Z"
     },
     "yahoo:^DJI": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.474Z"
+      "fetched_at": "2026-12-23T12:59:39.927Z"
     },
     "yahoo:AAPL": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.559Z"
+      "fetched_at": "2026-12-23T12:59:40.055Z"
     },
     "yahoo:MSFT": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.639Z"
+      "fetched_at": "2026-12-23T12:59:40.172Z"
     },
     "yahoo:NVDA": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.726Z"
+      "fetched_at": "2026-12-23T12:59:40.287Z"
     },
     "yahoo:GOOGL": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.790Z"
+      "fetched_at": "2026-12-23T12:59:40.395Z"
     },
     "yahoo:AMZN": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.858Z"
+      "fetched_at": "2026-12-23T12:59:40.496Z"
     },
     "yahoo:TSLA": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:58.955Z"
+      "fetched_at": "2026-12-23T12:59:40.599Z"
     },
     "yahoo:META": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.041Z"
+      "fetched_at": "2026-12-23T12:59:40.705Z"
     },
     "yahoo:AMD": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.121Z"
+      "fetched_at": "2026-12-23T12:59:40.816Z"
     },
     "yahoo:AVGO": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.223Z"
+      "fetched_at": "2026-12-23T12:59:41.007Z"
     },
     "yahoo:DX-Y.NYB": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.317Z"
+      "fetched_at": "2026-12-23T12:59:41.113Z"
     },
     "yahoo:^FTSE": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.409Z"
+      "fetched_at": "2026-12-23T12:59:41.212Z"
     },
     "yahoo:^GDAXI": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.473Z"
+      "fetched_at": "2026-12-23T12:59:41.316Z"
     },
     "yahoo:^N225": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.560Z"
+      "fetched_at": "2026-12-23T12:59:41.415Z"
     },
     "yahoo:^FCHI": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.711Z"
+      "fetched_at": "2026-12-23T12:59:41.522Z"
     },
     "yahoo:000001.SS": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.822Z"
+      "fetched_at": "2026-12-23T12:59:41.633Z"
     },
     "yahoo:^HSI": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:48:59.928Z"
+      "fetched_at": "2026-12-23T12:59:41.738Z"
     },
     "yahoo:000300.SS": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.000Z"
+      "fetched_at": "2026-12-23T12:59:41.837Z"
     },
     "yahoo:^TASI.SR": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.110Z"
+      "fetched_at": "2026-12-23T12:59:42.011Z"
     },
     "yahoo:BZ=F": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.271Z"
+      "fetched_at": "2026-12-23T12:59:42.115Z"
     },
     "yahoo:CL=F": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.328Z"
+      "fetched_at": "2026-12-23T12:59:42.212Z"
     },
     "tradingview_dfm": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.461Z"
+      "fetched_at": "2026-12-23T12:59:42.352Z"
     },
     "nukoud_dfm": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.738Z"
+      "fetched_at": "2026-12-23T12:59:42.694Z"
     },
     "tradingview_adx": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:00.796Z"
+      "fetched_at": "2026-12-23T12:59:42.755Z"
     },
     "tradingeconomics_adx": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.064Z"
+      "fetched_at": "2026-12-23T12:59:42.925Z"
     },
     "tradingeconomics_qse": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.150Z"
+      "fetched_at": "2026-12-23T12:59:43.004Z"
     },
     "yahoo:QAT": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.272Z"
+      "fetched_at": "2026-12-23T12:59:43.111Z"
     },
     "goldprice_dev": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.480Z"
+      "fetched_at": "2026-12-23T12:59:43.323Z"
     },
     "xaus_spot": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.695Z"
+      "fetched_at": "2026-12-23T12:59:43.525Z"
     },
     "xaus_history": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.727Z"
+      "fetched_at": "2026-12-23T12:59:43.568Z"
     },
     "fear_greed": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:01.914Z"
+      "fetched_at": "2026-12-23T12:59:43.730Z"
     },
     "bbc_news": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:02.187Z"
+      "fetched_at": "2026-12-23T12:59:43.982Z"
     },
     "forex_factory": {
       "status": "ok",
-      "fetched_at": "2026-12-23T12:49:02.407Z"
+      "fetched_at": "2026-12-23T12:59:44.131Z"
     }
   },
-  "notes": "Parallel USD + gold: sp-today.com (Lira Today), cross-checked against Lirascope + SYPNow, fetched 2026-12-23T12:48:49.231Z. Official rates: Central Bank of Syria bulletin 240 (2026-12-23) — USD row from cb.gov.sy/fx/4. Crypto: CoinGecko (Kraken fallback). FX: Frankfurter/ECB; SAR/AED/QAR are fixed pegs. Stocks: Yahoo Finance. Gulf: TradingView (DFM/ADX) + Yahoo (TASI/Brent) + Trading Economics (QSE — single source, unverified). Metals spot: goldprice.dev (primary), xaus.com (backup), Yahoo futures (tertiary). Fear & Greed: alternative.me. News: BBC Business RSS (headlines + links only). Events: Forex Factory. All lira figures are new Syrian pounds. Analysis texts sync from data/page-analysis.json when available. Cross-check divergences this run: Parallel USD: lirascope USD 142/144 vs sp-today 143/145; sypnow USD 142/144 vs sp-today 143/145 | Gold 21k: lirascope 21k mid 14935 vs sp-today mid 14500"
+  "notes": "Parallel USD + gold: sp-today.com (Lira Today), cross-checked against Lirascope + SYPNow, fetched 2026-12-23T12:58:55.500Z. Official rates: Central Bank of Syria bulletin 240 (2026-12-23) — USD row from cb.gov.sy/fx/4. Crypto: CoinGecko (Kraken fallback). FX: Frankfurter/ECB; SAR/AED/QAR are fixed pegs. Stocks: Yahoo Finance. Gulf: TradingView (DFM/ADX) + Yahoo (TASI/Brent) + Trading Economics (QSE — single source, unverified). Metals spot: goldprice.dev (primary), xaus.com (backup), Yahoo futures (tertiary). Fear & Greed: alternative.me. News: BBC Business RSS (headlines + links only). Events: Forex Factory. All lira figures are new Syrian pounds. Analysis texts sync from data/page-analysis.json when available. Cross-check divergences this run: Gold 21k: lirascope 21k mid 14935 vs sp-today mid 14500"
 }
